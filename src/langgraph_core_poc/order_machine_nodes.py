@@ -192,3 +192,14 @@ def general_support_node(state: OrderMachineState) -> dict:
         "final_reply": "Aapki query note kar li gayi hai. Kisi order ya refund ke liye apna Order ID share karein.",
         "audit_trail": ["[general_support_node] Handled general support query."],
     }
+
+# to test it 
+## Test 1: Live Gemini classifier check
+# uv run python -c "from order_machine_nodes import classify_order_node; print(classify_order_node({'user_message': 'Order ORD-101 ka refund chahiye, kharab aaya hai'}))"
+
+# Test 2: Flaky UPI node fail aur retry_count increment check
+# uv run python -c "from order_machine_nodes import execute_upi_refund_node; print(execute_upi_refund_node({'order_id': 'ORD-101', 'amount_inr': 1299, 'gateway_mode': 'transient_fail', 'retry_count': 0}))"
+#
+#
+#
+#
