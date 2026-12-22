@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 ComplaintCategory = Literal["refund", "tracking", "other"]
 
 class TriageExtraction(BaseModel):
-    """Gemini 2.5 Flash isi strict JSON format mein complaint ka data nikaalega."""
+    """Gemini 3.5 Flash lite isi strict JSON format mein complaint ka data nikaalega."""
 
     category: ComplaintCategory = Field(
         description="Complaint kis type ki hai: refund, tracking, ya other"
