@@ -1,0 +1,8 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "order_machine": "./src/langgraph_core_poc/studio_graph.py:order_machine_graph",
+    "refund_triage": "./src/langgraph_core_poc/studio_graph.py:refund_triage_graph"
+  },
+  "env": ".env"
+}

@@ -55,7 +55,7 @@ def route_after_refund(
 
 
 
-def build_order_state_machine():
+def build_order_state_machine(checkpointer=None):
     builder = StateGraph(OrderMachineState)
 
     # Nodes register karein
@@ -96,7 +96,7 @@ def build_order_state_machine():
     builder.add_edge("escalate_refund", END)
     builder.add_edge("general_support", END)
 
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
 
 
 # =========================================================
