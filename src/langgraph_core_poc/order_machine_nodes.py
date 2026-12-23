@@ -25,6 +25,7 @@ RefundStatus = Literal["pending", "success", "failed"]
 # =========================================================
 # 1. GEMINI STRICT JSON SCHEMA (Intent & Entity Extraction)
 # =========================================================
+# jab LLM Gemini user ka message read karta hain to wo ye class return kar deta hain 
 class OrderIntent(BaseModel):
     intent: IntentType = Field(
         description="'track_order' agar delivery status pucha hai, 'upi_refund' agar refund maanga hai, warna 'general'"
@@ -195,10 +196,10 @@ def general_support_node(state: OrderMachineState) -> dict:
 
 # to test it 
 ## Test 1: Live Gemini classifier check
-# uv run python -c "from order_machine_nodes import classify_order_node; print(classify_order_node({'user_message': 'Order ORD-101 ka refund chahiye, kharab aaya hai'}))"
+# uv run python -c "from langgraph_core_poc.order_machine_nodes import classify_order_node; print(classify_order_node({'user_message': 'Order ORD-101 ka refund chahiye, kharab aaya hai'}))"
 
 # Test 2: Flaky UPI node fail aur retry_count increment check
-# uv run python -c "from order_machine_nodes import execute_upi_refund_node; print(execute_upi_refund_node({'order_id': 'ORD-101', 'amount_inr': 1299, 'gateway_mode': 'transient_fail', 'retry_count': 0}))"
+# uv run python -c "from langgraph_core_poc.order_machine_nodes import execute_upi_refund_node; print(execute_upi_refund_node({'order_id': 'ORD-101', 'amount_inr': 1299, 'gateway_mode': 'transient_fail', 'retry_count': 0}))"
 #
 #
 #
